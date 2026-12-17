@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f5d50">
+  <title>إدارة روابط المحل</title>
+  <link rel="icon" href="assets/logo-cafe-nour.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-wrap">
+    <header class="admin-header">
+      <h1>إعداد صفحة روابط المحل</h1>
+      <p>عبّئ البيانات ثم انسخ ملف المحل والصقه داخل مجلد shops.</p>
+    </header>
+
+    <div class="layout">
+      <!-- نموذج البيانات -->
+      <section class="panel">
+        <h2>بيانات المحل</h2>
+
+        <label for="shop-id">معرّف المحل (بالإنجليزية بدون مسافات)</label>
+        <input id="shop-id" type="text" value="cafe-nour" placeholder="cafe-nour">
+        <p class="hint">مثال: cafe-nour — سيصبح الرابط: index.html?shop=cafe-nour</p>
+
+        <label for="shop-name">اسم المحل</label>
+        <input id="shop-name" type="text" value="مقهى نور">
+
+        <label for="shop-tagline">جملة قصيرة تحت الاسم</label>
+        <input id="shop-tagline" type="text" value="قهوة طازجة وأجواء هادئة">
+
+        <label for="shop-logo">مسار الشعار</label>
+        <input id="shop-logo" type="text" value="assets/logo-cafe-nour.svg">
+
+        <label for="footer-link">رابط التذييل (ALFAIQ SYSTEMS)</label>
+        <input id="footer-link" type="url" value="https://alfaiq.systems">
+
+        <div class="row-2">
+          <div>
+            <label for="color-bg">لون الخلفية</label>
+            <input id="color-bg" type="color" value="#f4f7f5">
+          </div>
+          <div>
+            <label for="color-btn">لون الأزرار</label>
+            <input id="color-btn" type="color" value="#2f5d50">
+          </div>
+        </div>
+
+        <label for="color-text">لون النص</label>
+        <input id="color-text" type="color" value="#1a2e28">
+
+        <h2 style="margin-top:22px">الأزرار</h2>
+        <div id="buttons-list"></div>
+
+        <div class="btn-row">
+          <button type="button" class="primary" id="copy-file">نسخ ملف المحل</button>
+          <button type="button" class="secondary" id="refresh-preview">تحديث المعاينة</button>
+        </div>
+        <div class="status" id="status"></div>
+
+        <div class="qr-box">
+          <strong>رابط صفحة الزبائن (للـ QR / NFC):</strong><br>
+          <a id="qr-link" href="#" target="_blank" rel="noopener"></a>
+          <p class="hint">ضع هذا الرابط داخل رمز QR أو شريحة NFC.</p>
+        </div>
+
+        <div class="help-box">
+          <strong>كيف تحفظ الملف؟</strong>
+          <ol>
+            <li>اضغط «نسخ ملف المحل».</li>
+            <li>أنشئ ملفًا جديدًا داخل مجلد <code>shops</code> باسم المعرّف مثل <code>cafe-nour.js</code>.</li>
+            <li>الصق المحتوى واحفظ الملف.</li>
+            <li>ضع الشعار وصور الدفع داخل مجلد <code>assets</code> إن لزم.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- معاينة حية -->
+      <section class="panel">
+        <h2>معاينة مباشرة</h2>
+        <p class="hint">تتحدّث المعاينة أثناء الكتابة. للدفع: اضغط زر الدفع في المعاينة.</p>
+        <div class="preview-frame">
+          <iframe id="preview" title="معاينة صفحة المحل"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
