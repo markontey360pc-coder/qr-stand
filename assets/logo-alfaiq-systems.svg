@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="شعار ALFAIQ SYSTEMS">
+  <!-- شعار بسيط لشركة ALFAIQ SYSTEMS -->
+  <rect width="160" height="160" rx="32" fill="#1e3a5f"/>
+  <!-- حرف A مبسّط -->
+  <path d="M80 38 L112 112 H98 L91 94 H69 L62 112 H48 Z M74 80 H86 L80 64 Z" fill="#f5f7fa"/>
+  <!-- خط سفلي رفيع -->
+  <rect x="40" y="124" width="80" height="6" rx="3" fill="#7eb0d6"/>
+</svg>

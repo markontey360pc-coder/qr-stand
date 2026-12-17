@@ -1,0 +1,210 @@
+/* تنسيق صفحة الإدارة — بسيط وواضح لغير المبرمجين */
+
+:root {
+  --bg: #f3f6f4;
+  --panel: #ffffff;
+  --text: #1c2a25;
+  --muted: #5b6a63;
+  --line: rgba(28, 42, 37, 0.12);
+  --accent: #2f5d50;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Cairo", "Tahoma", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(47, 93, 80, 0.07), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  direction: rtl;
+}
+
+.admin-wrap {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.admin-header {
+  margin-bottom: 20px;
+}
+
+.admin-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+}
+
+.admin-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="color"],
+select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+  color: var(--text);
+}
+
+input[type="color"] {
+  padding: 6px;
+  min-height: 48px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+button,
+.file-hint a {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.secondary {
+  background: #e8efeb;
+  color: var(--text);
+}
+
+.button-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 12px;
+  background: #fafcfb;
+}
+
+.button-item .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.button-item .top strong {
+  font-size: 0.95rem;
+}
+
+.button-item label {
+  margin-top: 8px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+}
+
+.qr-box,
+.help-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #eef4f1;
+  color: var(--text);
+  word-break: break-all;
+  line-height: 1.7;
+}
+
+.qr-box a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.status {
+  margin-top: 10px;
+  min-height: 1.4em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.preview-frame {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f4f7f5;
+  min-height: 520px;
+}
+
+.preview-frame iframe {
+  width: 100%;
+  min-height: 560px;
+  border: 0;
+  background: transparent;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
