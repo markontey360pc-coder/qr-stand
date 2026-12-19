@@ -4,10 +4,11 @@ window.SHOP = {
   name: "ALFAIQ SYSTEMS",
   tagline: "حلول وأنظمة ذكية للمحلات ونقاط البيع",
   logo: "assets/logo-alfaiq-systems.svg",
-  // رابط التذييل
   footerLink: "https://alfaiq.systems",
+  // مربعات كبيرة: أيقونة فوق الاسم، زرّان في الصف
+  buttonStyle: "square",
+  buttonSize: "large",
   colors: {
-    // هوية زرقاء هادئة — مختلفة عن مقهى نور
     background: "#f5f7fa",
     button: "#1e3a5f",
     text: "#152238"
@@ -16,7 +17,6 @@ window.SHOP = {
     {
       type: "website",
       label: "الموقع الإلكتروني",
-      // استبدل بالرابط الحقيقي لاحقًا
       url: "https://alfaiq.systems"
     },
     {
@@ -37,14 +37,19 @@ window.SHOP = {
     {
       type: "facebook",
       label: "فيسبوك",
-      // رابط مؤقت — ضع صفحة الشركة الحقيقية
       url: "https://facebook.com/"
     },
     {
       type: "instagram",
       label: "إنستغرام",
-      // رابط مؤقت — ضع حساب الشركة الحقيقي
-      url: "https://instagram.com/"
+      url: "https://instagram.com/",
+      visible: false
+    },
+    {
+      type: "link",
+      label: "طلب عرض سعر",
+      url: "https://alfaiq.systems",
+      icon: "mail"
     }
   ]
 };

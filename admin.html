@@ -19,13 +19,20 @@
     </header>
 
     <div class="layout">
-      <!-- نموذج البيانات -->
       <section class="panel">
         <h2>بيانات المحل</h2>
 
-        <label for="shop-id">معرّف المحل (بالإنجليزية بدون مسافات)</label>
-        <input id="shop-id" type="text" value="cafe-nour" placeholder="cafe-nour">
-        <p class="hint">مثال: cafe-nour — سيصبح الرابط: index.html?shop=cafe-nour</p>
+        <div class="row-2">
+          <div>
+            <label for="shop-id">معرّف المحل</label>
+            <input id="shop-id" type="text" value="cafe-nour" placeholder="cafe-nour">
+          </div>
+          <div class="load-wrap">
+            <label>&nbsp;</label>
+            <button type="button" class="secondary" id="load-shop">تحميل محل موجود</button>
+          </div>
+        </div>
+        <p class="hint">مثال: cafe-nour — الرابط: index.html?shop=cafe-nour</p>
 
         <label for="shop-name">اسم المحل</label>
         <input id="shop-name" type="text" value="مقهى نور">
@@ -37,7 +44,7 @@
         <input id="shop-logo" type="text" value="assets/logo-cafe-nour.svg">
 
         <label for="footer-link">رابط التذييل (ALFAIQ SYSTEMS)</label>
-        <input id="footer-link" type="url" value="https://alfaiq.systems">
+        <input id="footer-link" type="text" value="https://alfaiq.systems">
 
         <div class="row-2">
           <div>
@@ -53,8 +60,31 @@
         <label for="color-text">لون النص</label>
         <input id="color-text" type="color" value="#1a2e28">
 
+        <label for="button-style">شكل الأزرار</label>
+        <select id="button-style">
+          <option value="soft">شريط ناعم</option>
+          <option value="outline">إطار رفيع</option>
+          <option value="flat">شريط مسطح</option>
+          <option value="square">مربعات كبيرة (زرّان في الصف)</option>
+        </select>
+
+        <label for="button-size">حجم الأزرار</label>
+        <select id="button-size">
+          <option value="small">صغير</option>
+          <option value="medium" selected>متوسط</option>
+          <option value="large">كبير</option>
+        </select>
+
+        <label for="shop-video">فيديو إعلان (اختياري)</label>
+        <input id="shop-video" type="text" placeholder="assets/ad-cafe-nour.mp4">
+        <p class="hint">اتركه فارغًا إن لم ترد فيديو. يُشغَّل بدون صوت أولًا مع زر تخطي.</p>
+
         <h2 style="margin-top:22px">الأزرار</h2>
+        <p class="hint">أظهر أو أخفِ أي زر، وأضف أزرارًا بلا حد، واختر الأيقونة.</p>
         <div id="buttons-list"></div>
+        <div class="btn-row">
+          <button type="button" class="secondary" id="add-button">إضافة زر</button>
+        </div>
 
         <div class="btn-row">
           <button type="button" class="primary" id="copy-file">نسخ ملف المحل</button>
@@ -72,17 +102,16 @@
           <strong>كيف تحفظ الملف؟</strong>
           <ol>
             <li>اضغط «نسخ ملف المحل».</li>
-            <li>أنشئ ملفًا جديدًا داخل مجلد <code>shops</code> باسم المعرّف مثل <code>cafe-nour.js</code>.</li>
+            <li>أنشئ ملفًا داخل مجلد <code>shops</code> باسم المعرّف مثل <code>cafe-nour.js</code>.</li>
             <li>الصق المحتوى واحفظ الملف.</li>
-            <li>ضع الشعار وصور الدفع داخل مجلد <code>assets</code> إن لزم.</li>
+            <li>ضع الشعار والصور والفيديو داخل مجلد <code>assets</code> إن لزم.</li>
           </ol>
         </div>
       </section>
 
-      <!-- معاينة حية -->
       <section class="panel">
         <h2>معاينة مباشرة</h2>
-        <p class="hint">تتحدّث المعاينة أثناء الكتابة. للدفع: اضغط زر الدفع في المعاينة.</p>
+        <p class="hint">تتحدّث المعاينة أثناء الكتابة. الفيديو يظهر في صفحة الزبون الحقيقية وليس داخل المعاينة.</p>
         <div class="preview-frame">
           <iframe id="preview" title="معاينة صفحة المحل"></iframe>
         </div>

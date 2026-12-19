@@ -52,6 +52,12 @@ body {
     grid-template-columns: 1.1fr 0.9fr;
     align-items: start;
   }
+
+  /* إبقاء المعاينة ظاهرة أثناء التمرير */
+  .layout .panel:last-child {
+    position: sticky;
+    top: 12px;
+  }
 }
 
 .panel {
@@ -192,12 +198,12 @@ button,
   border-radius: 18px;
   overflow: hidden;
   background: #f4f7f5;
-  min-height: 520px;
+  min-height: 720px;
 }
 
 .preview-frame iframe {
   width: 100%;
-  min-height: 560px;
+  min-height: 760px;
   border: 0;
   background: transparent;
 }
@@ -207,4 +213,25 @@ button,
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.6;
+}
+
+.load-wrap button {
+  width: 100%;
+}
+
+.mini-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.tiny {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  background: #e8efeb;
+  color: var(--text);
+}
+
+.tiny.danger {
+  background: #f3e8e6;
 }

@@ -3,6 +3,14 @@
 (function () {
   var root = document.getElementById("app");
 
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   // قراءة اسم المحل من الرابط: ?shop=cafe-nour
   function getShopId() {
     var params = new URLSearchParams(window.location.search);
@@ -16,10 +24,10 @@
       '<div class="page">' +
       '<div class="error-box">' +
       "<h1>" +
-      title +
+      escapeHtml(title) +
       "</h1>" +
       "<p>" +
-      message +
+      escapeHtml(message) +
       "</p>" +
       "</div>" +
       '<footer class="footer">تصميم <a href="https://alfaiq.systems" target="_blank" rel="noopener">ALFAIQ SYSTEMS</a></footer>' +
@@ -41,6 +49,11 @@
     return btn.url || "#";
   }
 
+  // الزر يظهر ما لم يُخفَ صراحة
+  function isVisible(btn) {
+    return btn && btn.visible !== false;
+  }
+
   // فتح نافذة الدفع
   function openPaymentModal(btn) {
     var backdrop = document.getElementById("payment-modal");
@@ -57,13 +70,11 @@
       numberEl.classList.remove("hidden");
       copyBtn.classList.remove("hidden");
       copyBtn.onclick = function () {
-        // نسخ الرقم للحافظة
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(btn.number).then(function () {
             toast.textContent = "تم نسخ الرقم";
           });
         } else {
-          // بديل بسيط للمتصفحات القديمة
           var temp = document.createElement("input");
           temp.value = btn.number;
           document.body.appendChild(temp);
@@ -84,7 +95,50 @@
 
   function closePaymentModal() {
     var backdrop = document.getElementById("payment-modal");
-    backdrop.classList.remove("open");
+    if (backdrop) backdrop.classList.remove("open");
+  }
+
+  // فيديو إعلان عند فتح الصفحة (اختياري)
+  function showAdVideo(src) {
+    if (!src) return;
+
+    var overlay = document.createElement("div");
+    overlay.className = "ad-overlay";
+    overlay.id = "ad-overlay";
+    overlay.innerHTML =
+      '<video id="ad-video" playsinline muted autoplay></video>' +
+      '<div class="ad-controls">' +
+      '<button type="button" id="ad-unmute">تشغيل الصوت</button>' +
+      '<button type="button" id="ad-skip">تخطي</button>' +
+      "</div>";
+    document.body.appendChild(overlay);
+
+    var video = document.getElementById("ad-video");
+    video.src = src;
+    video.muted = true;
+    video.setAttribute("playsinline", "");
+    var playPromise = video.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(function () {
+        // إن منع المتصفح التشغيل ننتقل للروابط
+        closeAd();
+      });
+    }
+
+    function closeAd() {
+      try {
+        video.pause();
+      } catch (e) {}
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }
+
+    document.getElementById("ad-unmute").onclick = function () {
+      video.muted = false;
+      video.play();
+      this.textContent = "الصوت يعمل";
+    };
+    document.getElementById("ad-skip").onclick = closeAd;
+    video.addEventListener("ended", closeAd);
   }
 
   // رسم الصفحة من window.SHOP
@@ -94,14 +148,25 @@
     document.documentElement.style.setProperty("--btn", colors.button || "#2f5d50");
     document.documentElement.style.setProperty("--text", colors.text || "#1a2e28");
 
+    // شكل الأزرار: soft / outline / flat / square — والقديم يبقى soft
+    var styleName = shop.buttonStyle || "soft";
+    if (styleName !== "outline" && styleName !== "flat" && styleName !== "square") {
+      styleName = "soft";
+    }
+    // حجم الأزرار: small / medium / large — والقديم يبقى medium
+    var sizeName = shop.buttonSize || "medium";
+    if (sizeName !== "small" && sizeName !== "large") sizeName = "medium";
+    document.body.className = "btn-style-" + styleName + " btn-size-" + sizeName;
+
     document.title = shop.name || "روابط المحل";
     var theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.setAttribute("content", colors.button || "#2f5d50");
 
     var buttonsHtml = (shop.buttons || [])
       .map(function (btn, index) {
-        var icon = (window.SHOP_ICONS && window.SHOP_ICONS[btn.type]) || window.SHOP_ICONS.website;
-        var label = btn.label || btn.type;
+        if (!isVisible(btn)) return "";
+        var icon = window.shopIconHtml ? window.shopIconHtml(btn) : "";
+        var label = escapeHtml(btn.label || btn.type);
         if (btn.type === "payment") {
           return (
             '<button type="button" class="link-btn" data-payment-index="' +
@@ -115,7 +180,7 @@
         }
         return (
           '<a class="link-btn" href="' +
-          normalizeUrl(btn) +
+          escapeHtml(normalizeUrl(btn)) +
           '" target="_blank" rel="noopener">' +
           icon +
           "<span>" +
@@ -127,7 +192,7 @@
 
     var footerLink = shop.footerLink || "https://alfaiq.systems";
     var logo = shop.logo
-      ? '<img class="logo" src="' + shop.logo + '" alt="شعار ' + (shop.name || "") + '">'
+      ? '<img class="logo" src="' + escapeHtml(shop.logo) + '" alt="شعار ' + escapeHtml(shop.name || "") + '">'
       : "";
 
     root.innerHTML =
@@ -135,17 +200,17 @@
       '<header class="header">' +
       logo +
       '<h1 class="shop-name">' +
-      (shop.name || "") +
+      escapeHtml(shop.name || "") +
       "</h1>" +
       '<p class="tagline">' +
-      (shop.tagline || "") +
+      escapeHtml(shop.tagline || "") +
       "</p>" +
       "</header>" +
       '<main class="buttons">' +
       buttonsHtml +
       "</main>" +
       '<footer class="footer">تصميم <a href="' +
-      footerLink +
+      escapeHtml(footerLink) +
       '" target="_blank" rel="noopener">ALFAIQ SYSTEMS</a></footer>' +
       "</div>" +
       '<div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true">' +
@@ -161,7 +226,6 @@
       "</div>" +
       "</div>";
 
-    // ربط أزرار الدفع
     root.querySelectorAll("[data-payment-index]").forEach(function (el) {
       el.addEventListener("click", function () {
         var i = Number(el.getAttribute("data-payment-index"));
@@ -173,9 +237,30 @@
     document.getElementById("payment-modal").addEventListener("click", function (e) {
       if (e.target.id === "payment-modal") closePaymentModal();
     });
+
+    // الفيديو بعد بناء الصفحة — في المعاينة نتخطاه حتى لا يعيد التشغيل مع كل تعديل
+    if (!window.SHOP_PREVIEW) {
+      var videoSrc = "";
+      if (typeof shop.video === "string") videoSrc = shop.video;
+      else if (shop.video && shop.video.src) videoSrc = shop.video.src;
+      if (videoSrc) showAdVideo(videoSrc);
+    }
   }
 
-  // البداية: تحميل ملف المحل عبر وسم script (بدون fetch)
+  function afterLoad() {
+    if (!window.SHOP) {
+      showError("تعذر تحميل المحل", "الملف موجود لكن بيانات المحل غير مكتملة.");
+      return;
+    }
+    renderShop(window.SHOP);
+  }
+
+  // معاينة الإدارة: البيانات جاهزة مسبقًا
+  if (window.SHOP_PREVIEW && window.SHOP) {
+    afterLoad();
+    return;
+  }
+
   var shopId = getShopId();
   if (!shopId) {
     showError(
@@ -185,7 +270,6 @@
     return;
   }
 
-  // حماية بسيطة من مسارات غير متوقعة
   if (!/^[a-z0-9_-]+$/i.test(shopId)) {
     showError("رابط غير صالح", "اسم المحل يحتوي على رموز غير مسموحة.");
     return;
@@ -193,13 +277,7 @@
 
   var script = document.createElement("script");
   script.src = "shops/" + shopId + ".js";
-  script.onload = function () {
-    if (!window.SHOP) {
-      showError("تعذر تحميل المحل", "الملف موجود لكن بيانات المحل غير مكتملة.");
-      return;
-    }
-    renderShop(window.SHOP);
-  };
+  script.onload = afterLoad;
   script.onerror = function () {
     showError(
       "المحلة غير موجودة",
